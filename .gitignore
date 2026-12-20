@@ -1,0 +1,7 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.sqlite*
+*.db
+.env
+Conductor-*.json

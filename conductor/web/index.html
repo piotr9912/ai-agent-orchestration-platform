@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Conductor · Orkiestracja agentów</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap row">
+      <b
+        ><svg width="35" height="32" viewBox="0 0 35 32">
+          <g stroke="#bcaeff" stroke-width="2" fill="none">
+            <path d="M4 16 17 5l14 11-14 11zM4 16h27" />
+          </g>
+          <g fill="#89f0d7">
+            <circle cx="4" cy="16" r="4" />
+            <circle cx="31" cy="16" r="4" />
+            <circle cx="17" cy="5" r="4" />
+            <circle cx="17" cy="27" r="4" />
+          </g></svg
+        >Conductor</b
+      ><span>Agent Orchestration</span
+      ><small>● &nbsp; Lokalny zapis SQLite</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <div>
+        <div class="eyebrow">OPERACJE FINANSOWE</div>
+        <h1>Centrum pracy agentów</h1>
+      </div>
+      <div class="row">
+        <select id="runs" aria-label="Historia spraw"></select
+        ><button id="refresh">Odśwież</button
+        ><button id="new" class="primary">＋ Nowa sprawa</button>
+      </div>
+    </div>
+    <div class="layout">
+      <aside>
+        <h2 id="formTitle">Nowa sprawa</h2>
+        <label id="presetLabel"
+          >Scenariusz<select id="preset">
+            <option>Niedopłata i awaria</option>
+            <option>Wspólny rachunek</option>
+            <option>Kwoty zgodne</option>
+            <option>Nadpłata</option>
+          </select></label
+        >
+        <form id="case">
+          <label
+            >Numer faktury<input
+              id="invoice"
+              maxlength="32"
+              required
+              pattern="[A-Z0-9/\-]+"
+          /></label>
+          <label
+            >Waluta<select id="currency">
+              <option>PLN</option>
+              <option>EUR</option>
+              <option>USD</option>
+              <option>GBP</option>
+            </select></label
+          >
+          <label
+            >Kwota faktury<input id="expected" inputmode="decimal" required
+          /></label>
+          <label
+            >Otrzymano<input id="received" inputmode="decimal" required
+          /></label>
+          <label class="tick"
+            ><input id="shared" type="checkbox" /> Flaga wspólnego
+            rachunku</label
+          >
+          <label class="tick"
+            ><input id="fail_once" type="checkbox" /> Symuluj awarię
+            rejestru</label
+          >
+          <label class="tick"
+            ><input id="ai" type="checkbox" /> Autor i recenzent AI ·
+            Qwen</label
+          >
+          <button id="submit" class="primary">Utwórz sprawę</button>
+        </form>
+        <button id="edit">Zmień dane lub tryb</button
+        ><button id="cancel">Anuluj zmiany</button>
+        <p id="help"></p>
+      </aside>
+      <div class="workspace">
+        <section class="flow">
+          <div class="row between">
+            <h2 id="title">Przebieg sprawy</h2>
+            <strong id="phase"></strong>
+          </div>
+          <div class="pipeline">
+            <div class="parallel">
+              <div id="rec"></div>
+              <div id="risk"></div>
+            </div>
+            <b>→</b>
+            <div id="router"></div>
+            <b>→</b>
+            <div id="writer"></div>
+            <b>→</b>
+            <div id="critic"></div>
+            <b>→</b>
+            <div id="human"></div>
+          </div>
+          <div class="row">
+            <button id="run" class="primary">Uruchom</button
+            ><button id="step">Jeden etap</button
+            ><button id="export">Pobierz historię ↓</button>
+          </div>
+          <div id="status" role="status"></div>
+        </section>
+        <div class="cols">
+          <section>
+            <h2>Ustalenia i decyzja</h2>
+            <div id="facts"></div>
+            <div id="draft"></div>
+            <div id="result"></div>
+            <div id="decision">
+              <label
+                >Uzasadnienie decyzji<textarea
+                  id="comment"
+                  rows="2"
+                  maxlength="350"
+                  placeholder="Co sprawdziłeś przed decyzją?"
+                ></textarea>
+              </label>
+              <div class="row">
+                <button class="primary" id="approved">Zatwierdź notatkę</button
+                ><button id="rejected">Odrzuć</button>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2>Historia wykonania</h2>
+            <div id="events"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer>
+      Conductor · Demo na fikcyjnych danych. Zatwierdzenie zapisuje decyzję
+      lokalnie. Aplikacja nie wysyła wiadomości ani płatności.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
